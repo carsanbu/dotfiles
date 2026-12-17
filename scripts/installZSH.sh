@@ -8,7 +8,7 @@ fi
 
 if [ ! -d ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k ]; then
        git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
-       ln -s ~/.dotfiles.d/zsh/.p10k.zsh ~/.p10k.zsh
+       ln -s ~/.dotfiles/zsh/p10k.zsh ~/.p10k.zsh
        mkdir -p ~/.local/share/fonts
        cd ~/.local/share/fonts && curl -fLo "Droid Sans Mono for Powerline Nerd Font Complete.otf" https://github.com/ryanoasis/nerd-fonts/raw/master/patched-fonts/DroidSansMono/complete/Droid%20Sans%20Mono%20Nerd%20Font%20Complete.otf
 fi
