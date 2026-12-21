@@ -172,6 +172,29 @@ ctrlz() {
 zle -N ctrlz
 bindkey '^Z' ctrlz
 
+# Start/attach a tmux session tied to the current (or given) directory.
+tm() {
+  local dir name
+  dir="$(cd "${1:-$PWD}" && pwd -P)" || return 1
+  name="$(basename "$dir")-$(printf '%s' "$dir" | cksum | awk '{print $1}')"
+  name="${name//[^a-zA-Z0-9_-]/_}"
+
+  if command tmux has-session -t="$name" 2>/dev/null; then
+    if [[ -n "$TMUX" ]]; then
+      command tmux switch-client -t "$name"
+    else
+      command tmux attach-session -t "$name"
+    fi
+  else
+    if [[ -n "$TMUX" ]]; then
+      command tmux new-session -d -s "$name" -c "$dir"
+      command tmux switch-client -t "$name"
+    else
+      command tmux new-session -s "$name" -c "$dir"
+    fi
+  fi
+}
+
 rangercd () {
     tmp="$(mktemp)"
     ranger --choosedir="$tmp" "$@"
