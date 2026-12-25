@@ -1,0 +1,19 @@
+gui:
+  theme:
+    selectedLineBgColor:
+      - black
+    inactiveViewSelectedLineBgColor:
+      - bold
+    cherryPickedCommitBgColor:
+      - cyan
+    cherryPickedCommitFgColor:
+      - black
+    markedBaseCommitBgColor:
+      - yellow
+    markedBaseCommitFgColor:
+      - black
+    activeBorderColor:
+      - blue
+      - bold
+    inactiveBorderColor:
+      - default
